@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Waktu Azan | DeenMate</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e8e2d8;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background-color: #e8e2d8;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+    .logo img { height: 40px; margin-right: 10px; }
+    .logo h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 28px;
+      color: #6a4913;
+    }
+    .language-select {
+      font-size: 16px;
+      padding: 5px;
+    }
+    .oku-buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .oku-buttons button {
+      padding: 8px 12px;
+      color: white;
+      background: #007B8A;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      background-color: #fff;
+      padding: 15px;
+      border-top: 2px solid #eee;
+      border-bottom: 2px solid #eee;
+    }
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    nav a:hover, nav a.active { color: #00aaaa; }
+    .hero {
+      background: url('images/solat.jpeg') no-repeat center center;
+      background-size: cover;
+      height: 50vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero h2 {
+      background-color: #e8e2d8;
+      color: #455b2b;
+      font-size: 45px;
+      text-align: center;
+    }
+    section {
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .location-box {
+      color: #956d2b;
+      margin-bottom: 20px;
+    }
+    input[type="text"], button {
+      padding: 10px;
+      font-size: 16px;
+      margin-top: 10px;
+      width: 250px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background-color: #5ba28c;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover { background-color: #2e4e0d; }
+    .prayer-times {
+      background-color: white;
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 400px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .prayer-times h3 {
+      margin-bottom: 10px;
+      color: #007B8A;
+    }
+    .prayer-times .oku-buttons {
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    footer {
+      background-color: #222;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+    }
+    @media (max-width: 600px) {
+      .hero h2 { font-size: 30px; padding: 0 10px; }
+      input[type="text"], button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="images/logo.JPG" alt="Logo">
+      <h1>DeenMate</h1>
+    </div>
+    <select class="language-select">
+      <option value="ms">Bahasa Melayu</option>
+      <option value="en">English</option>
+    </select>
+    <div class="oku-buttons">
+      <button onclick="speakText(document.querySelector('.hero h2').innerText)">🔊 <span class="translate" data-ms="Bacaan Audio" data-en="Audio Reading">Bacaan Audio</span></button>
+      <button onclick="startVoiceCommand()">🎙️ <span class="translate" data-ms="Arahan Suara" data-en="Voice Command">Arahan Suara</span></button>
+    </div>
+  </header>
+
+  <nav>
+    <a href="index.html" class="translate" data-ms="Utama" data-en="Home">Utama</a>
+    <a href="azan.html" class="active translate" data-ms="Waktu Azan" data-en="Prayer Times">Waktu Azan</a>
+    <a href="kiblat.html" class="translate" data-ms="Arah Kiblat" data-en="Qibla Direction">Arah Kiblat</a>
+    <a href="halal.html" class="translate" data-ms="Pengesan Halal" data-en="Halal Detector">Pengesan Halal</a>
+  </nav>
+
+  <div class="hero">
+    <h2 class="translate" data-ms="Waktu Azan" data-en="Prayer Times">Waktu Azan</h2>
+  </div>
+
+  <section>
+    <div class="location-box">
+      <p class="translate" data-ms="Benarkan sistem kesan lokasi anda atau masukkan lokasi secara manual:" data-en="Allow the system to detect your location or enter it manually:">Benarkan sistem kesan lokasi anda atau masukkan lokasi secara manual:</p>
+      <button onclick="getLocation()">Gunakan Lokasi Semasa</button><br>
+      <input type="text" id="manualLocation" placeholder="Contoh: Kuala Lumpur">
+      <button onclick="fetchPrayerTimesManual()">Semak Waktu Solat</button>
+    </div>
+
+    <div class="prayer-times" id="prayer-times">
+      <div class="oku-buttons">
+        <button onclick="bacaAzan()">🔊 <span class="translate" data-ms="Baca Waktu Azan" data-en="Read Prayer Times">Baca Waktu Azan</span></button>
+        <button onclick="startArahanSuaraAzan()">🎙️ <span class="translate" data-ms="Arahan Suara Lokasi" data-en="Voice Command Location">Arahan Suara Lokasi</span></button>
+      </div>
+      <h3>Waktu Solat</h3>
+      <p>Subuh: 5:45 AM</p>
+      <p>Zohor: 1:15 PM</p>
+      <p>Asar: 4:30 PM</p>
+      <p>Maghrib: 7:25 PM</p>
+      <p>Isyak: 8:40 PM</p>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 DeenMate. <span class="translate" data-ms="Mesra Pengguna OKU" data-en="Accessible for the Visually Impaired">Mesra Pengguna OKU</span>
+  </footer>
+
+  <script>
+    document.querySelector('.language-select').addEventListener('change', function () {
+      const lang = this.value;
+      document.querySelectorAll('.translate').forEach(el => {
+        if (el.dataset[lang]) el.textContent = el.dataset[lang];
+      });
+    });
+
+    function speakText(text) {
+      const msg = new SpeechSynthesisUtterance(text);
+      msg.lang = 'ms-MY';
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(msg);
+    }
+
+    function startVoiceCommand() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert("Pelayar anda tidak menyokong arahan suara.");
+        return;
+      }
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'ms-MY';
+      recognition.start();
+
+      recognition.onresult = function(event) {
+        const command = event.results[0][0].transcript.toLowerCase();
+        if (command.includes("azan")) window.location.href = "azan.html";
+        else if (command.includes("kiblat")) window.location.href = "kiblat.html";
+        else if (command.includes("halal")) window.location.href = "halal.html";
+        else if (command.includes("utama")) window.location.href = "index.html";
+        else speakText("Arahan tidak dikenali. Sila cuba lagi.");
+      };
+
+      recognition.onerror = function() {
+        speakText("Maaf, berlaku ralat semasa mengenal suara.");
+      };
+    }
+
+    function bacaAzan() {
+      const waktuText = document.getElementById("prayer-times").innerText;
+      speakText(waktuText);
+    }
+
+    function startArahanSuaraAzan() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert("Browser tidak sokong arahan suara.");
+        return;
+      }
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'ms-MY';
+      recognition.start();
+      speakText("Sila sebut nama lokasi untuk waktu azan.");
+
+      recognition.onresult = function(event) {
+        const lokasi = event.results[0][0].transcript;
+        document.getElementById("manualLocation").value = lokasi;
+        speakText(`Mencari waktu solat untuk ${lokasi}`);
+        fetchPrayerTimesManual(lokasi);
+      };
+
+      recognition.onerror = function() {
+        speakText("Ralat semasa mengenal suara.");
+      };
+    }
+
+    function getLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(showPosition, showError);
+      } else {
+        alert("Geolocation tidak disokong.");
+      }
+    }
+
+    function showPosition(position) {
+      document.getElementById("prayer-times").innerHTML = `
+        <div class="oku-buttons">
+          <button onclick="bacaAzan()">🔊 Baca Waktu Azan</button>
+          <button onclick="startArahanSuaraAzan()">🎙️ Arahan Suara Lokasi</button>
+        </div>
+        <h3>Waktu Solat (Lokasi Semasa)</h3>
+        <p>Subuh: 5:42 AM</p>
+        <p>Zohor: 1:12 PM</p>
+        <p>Asar: 4:22 PM</p>
+        <p>Maghrib: 7:18 PM</p>
+        <p>Isyak: 8:32 PM</p>
+      `;
+      bacaAzan();
+    }
+
+    function showError() {
+      speakText("Tidak dapat kesan lokasi.");
+    }
+
+    function fetchPrayerTimesManual(lokasi = null) {
+      if (!lokasi) {
+        lokasi = document.getElementById("manualLocation").value;
+      }
+      if (!lokasi) {
+        alert("Sila masukkan lokasi.");
+        return;
+      }
+      const waktuHTML = `
+        <div class="oku-buttons">
+          <button onclick="bacaAzan()">🔊 Baca Waktu Azan</button>
+          <button onclick="startArahanSuaraAzan()">🎙️ Arahan Suara Lokasi</button>
+        </div>
+        <h3>Waktu Solat (${lokasi})</h3>
+        <p>Subuh: 5:50 AM</p>
+        <p>Zohor: 1:18 PM</p>
+        <p>Asar: 4:35 PM</p>
+        <p>Maghrib: 7:28 PM</p>
+        <p>Isyak: 8:45 PM</p>
+      `;
+      document.getElementById("prayer-times").innerHTML = waktuHTML;
+      speakText(`Waktu solat untuk ${lokasi}. Subuh lima lima puluh pagi. Zohor satu lapan belas petang. Asar empat tiga lima. Maghrib tujuh dua lapan. Isyak lapan empat lima.`);
+    }
+  </script>
+</body>
+</html>

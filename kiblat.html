@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Arah Kiblat | DeenMate</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e8e2d8;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background-color: #e8e2d8;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .logo { display: flex; align-items: center; }
+    .logo img { height: 40px; margin-right: 10px; }
+    .logo h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 28px;
+      color: #6a4913;
+    }
+    .language-select {
+      font-size: 16px;
+      padding: 5px;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      background-color: #fff;
+      padding: 15px;
+      border-top: 2px solid #eee;
+      border-bottom: 2px solid #eee;
+    }
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    nav a:hover, nav a.active { color: #00aaaa; }
+    .hero {
+      background: url('images/kaabah.jpg') no-repeat center center;
+      background-size: cover;
+      height: 50vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero h2 {
+      background-color: #e8e2d8;
+      color: #455b2b;
+      font-size: 45px;
+      text-align: center;
+    }
+    section {
+      padding: 40px 20px;
+      text-align: center;
+    }
+    #compass {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto;
+      border: 6px solid #3b630f;
+      border-radius: 50%;
+      position: relative;
+    }
+    #needle {
+      width: 6px;
+      height: 100px;
+      background: red;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: bottom center;
+      transform: translate(-50%, -100%) rotate(0deg);
+    }
+    .location-box {
+      margin-bottom: 20px;
+    }
+    input[type="text"], button {
+      padding: 10px;
+      font-size: 16px;
+      margin-top: 10px;
+      width: 250px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background-color: #5ba28c;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover { background-color: #2e4e0d; }
+    .oku-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    footer {
+      background-color: #222;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="images/logo.JPG" alt="Logo">
+      <h1>DeenMate</h1>
+    </div>
+    <select class="language-select">
+      <option value="ms">Bahasa Melayu</option>
+      <option value="en">English</option>
+    </select>
+  </header>
+
+  <nav>
+    <a href="index.html" class="translate" data-ms="Utama" data-en="Home">Utama</a>
+    <a href="azan.html" class="translate" data-ms="Waktu Azan" data-en="Prayer Times">Waktu Azan</a>
+    <a href="kiblat.html" class="active translate" data-ms="Arah Kiblat" data-en="Qibla Direction">Arah Kiblat</a>
+    <a href="halal.html" class="translate" data-ms="Pengesan Halal" data-en="Halal Detector">Pengesan Halal</a>
+  </nav>
+
+  <div class="hero">
+    <h2 class="translate" data-ms="Arah Kiblat" data-en="Qibla Direction">Arah Kiblat</h2>
+  </div>
+
+  <section>
+    <div class="location-box">
+      <p class="translate" data-ms="Benarkan sistem kesan lokasi atau masukkan lokasi secara manual:" data-en="Allow system to detect or enter location manually:">Benarkan sistem kesan lokasi atau masukkan lokasi secara manual:</p>
+      <button onclick="detectLocation()">Gunakan Lokasi Semasa</button><br>
+      <input type="text" id="manualLocation" placeholder="Contoh: Kuala Lumpur">
+      <button onclick="setManualLocation()">Tetapkan Lokasi Manual</button>
+
+      <div class="oku-buttons">
+        <button onclick="bacaKiblat()">🔊 <span class="translate" data-ms="Baca Arah Kiblat" data-en="Read Qibla Direction">Baca Arah Kiblat</span></button>
+        <button onclick="startVoiceCommand()">🎙️ <span class="translate" data-ms="Arahan Suara" data-en="Voice Command">Arahan Suara</span></button>
+      </div>
+    </div>
+
+    <div id="compass">
+      <div id="needle"></div>
+    </div>
+
+    <p id="arah-text" class="translate" data-ms="Arah Kiblat sedang dikira..." data-en="Calculating Qibla direction...">Arah Kiblat sedang dikira...</p>
+  </section>
+
+  <footer>
+    &copy; 2025 DeenMate. <span class="translate" data-ms="Mesra Pengguna OKU" data-en="Accessible for the Visually Impaired">Mesra Pengguna OKU</span>
+  </footer>
+
+  <script>
+    const kaabaLat = 21.4225;
+    const kaabaLon = 39.8262;
+    let userLat = 0;
+    let userLon = 0;
+
+    document.querySelector('.language-select').addEventListener('change', function () {
+      const lang = this.value;
+      document.querySelectorAll('.translate').forEach(el => {
+        if (el.dataset[lang]) el.textContent = el.dataset[lang];
+      });
+    });
+
+    function speakText(text) {
+      const msg = new SpeechSynthesisUtterance(text);
+      msg.lang = 'ms-MY';
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(msg);
+    }
+
+    function bacaKiblat() {
+      const arah = document.getElementById("arah-text").innerText;
+      speakText(arah);
+    }
+
+    function startVoiceCommand() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert("Pelayar anda tidak menyokong arahan suara.");
+        return;
+      }
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'ms-MY';
+      recognition.start();
+      speakText("Sila sebut lokasi atau nama halaman.");
+
+      recognition.onresult = function(event) {
+        const command = event.results[0][0].transcript.toLowerCase();
+        if (command.includes("kuala lumpur")) {
+          document.getElementById("manualLocation").value = "Kuala Lumpur";
+          setManualLocation();
+        } else if (command.includes("azan")) {
+          window.location.href = "azan.html";
+        } else if (command.includes("halal")) {
+          window.location.href = "halal.html";
+        } else if (command.includes("utama")) {
+          window.location.href = "index.html";
+        } else {
+          speakText("Arahan tidak dikenali.");
+        }
+      };
+    }
+
+    function detectLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(position) {
+          userLat = position.coords.latitude;
+          userLon = position.coords.longitude;
+          updateQibla();
+        }, function() {
+          speakText("Tidak dapat kesan lokasi.");
+        });
+      } else {
+        alert("Geolocation tidak disokong oleh pelayar.");
+      }
+    }
+
+    function setManualLocation() {
+      const location = document.getElementById("manualLocation").value;
+      if (location.toLowerCase().includes("kuala lumpur")) {
+        userLat = 3.139;
+        userLon = 101.6869;
+        updateQibla();
+      } else {
+        speakText("Lokasi tidak disokong dalam demo ini.");
+      }
+    }
+
+    function updateQibla() {
+      const phiK = kaabaLat * Math.PI / 180;
+      const lambdaK = kaabaLon * Math.PI / 180;
+      const phi = userLat * Math.PI / 180;
+      const lambda = userLon * Math.PI / 180;
+      const qiblaDirection = Math.atan2(
+        Math.sin(lambdaK - lambda),
+        Math.cos(phi) * Math.tan(phiK) - Math.sin(phi) * Math.cos(lambdaK - lambda)
+      );
+      const qiblaDeg = (qiblaDirection * 180 / Math.PI + 360) % 360;
+
+      document.getElementById("arah-text").textContent = `Arah Kiblat: ${qiblaDeg.toFixed(2)}° dari Utara`;
+      speakText(`Arah Kiblat adalah ${qiblaDeg.toFixed(0)} darjah dari arah utara.`);
+      document.getElementById("needle").style.transform = `translate(-50%, -100%) rotate(${qiblaDeg}deg)`;
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DeenMate | Laman Utama</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e8e2d8;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background-color: #e8e2d8;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    .logo h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 28px;
+      color: #6a4913;
+    }
+
+    .language-select {
+      font-size: 16px;
+      padding: 5px;
+    }
+
+    .hero {
+      background: url('images/bground.jpg') no-repeat center center;
+      background-size: cover;
+      height: 50vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hero h2 {
+      background-color: #e8e2d8;
+      color: #455b2b;
+      font-size: 45px;
+      text-align: center;
+    }
+
+    .menu {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin: 40px 0;
+    }
+
+    .menu-item {
+      text-align: center;
+    }
+
+    .menu-square {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.2);
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-square img {
+      width: 60%;
+    }
+
+    .menu-item a {
+      color: #956d2b;
+      text-decoration: none;
+      font-weight: bold;
+      display: block;
+      margin-top: 5px;
+    }
+
+    section {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    #zikir-section {
+      background-color: #e8e2d8;
+    }
+
+    .swiper {
+      width: 90%;
+      max-width: 500px;
+      margin: auto;
+    }
+
+    .swiper-slide {
+      color: white;
+      background-color: #5ba28c;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .swiper-slide h4 {
+      margin-bottom: 10px;
+    }
+
+    .swiper-slide button {
+      background-color: #c0d3a9;
+      color: white;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    footer {
+      background-color: #222;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+    }
+
+    .oku-buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .oku-buttons button {
+      background-color: #007B8A;
+      padding: 8px 12px;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      .hero h2 {
+        font-size: 30px;
+        padding: 0 10px;
+      }
+
+      .menu {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .menu-circle {
+        width: 80px;
+        height: 80px;
+      }
+
+      .menu-circle img {
+        width: 50%;
+      }
+
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="images/logo.JPG" alt="Logo">
+      <h1>DeenMate</h1>
+    </div>
+
+    <select class="language-select">
+      <option value="ms">Bahasa Melayu</option>
+      <option value="en">English</option>
+    </select>
+
+    <div class="oku-buttons">
+      <button onclick="speakText('Selamat datang ke DeenMate. Sila pilih menu anda.')">🔊 Bacaan Audio</button>
+      <button onclick="startVoiceCommand()">🎙️ Arahan Suara</button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h2>Ahlan Wasahlan</h2>
+  </div>
+
+  <div class="menu">
+    <div class="menu-item">
+      <div class="menu-circle">
+        <img src="icons/solat.jpg" alt="Azan" width="100" height="100">
+      </div>
+      <a href="azan.html" class="translate" data-ms="Waktu Azan" data-en="Prayer Times">Waktu Azan</a>
+    </div>
+
+    <div class="menu-item">
+      <div class="menu-circle">
+        <img src="icons/compass.jpg" alt="Kiblat" width="100" height="100">
+      </div>
+      <a href="kiblat.html" class="translate" data-ms="Arah Kiblat" data-en="Qibla Direction">Arah Kiblat</a>
+    </div>
+
+    <div class="menu-item">
+      <div class="menu-circle">
+        <img src="icons/zikir.jpg" alt="Zikir" width="100" height="100">
+      </div>
+      <a href="#" onclick="scrollToZikir()" class="translate" data-ms="Zikir" data-en="Zikr">Zikir</a>
+    </div>
+
+    <div class="menu-item">
+      <div class="menu-circle">
+        <img src="icons/halal.jpg" alt="Halal" width="100" height="100">
+      </div>
+      <a href="halal.html" class="active translate" data-ms="Pengesan Halal" data-en="Halal Detector">Pengesan Halal</a>
+    </div>
+  </div>
+
+  <!-- Zikir Section with Swiper -->
+  <!-- Zikir Section with Swiper -->
+<section id="zikir-section">
+  <h3>🎧 Zikir Harian</h3>
+  <div class="swiper zikir-swiper">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide">
+        <h4 id="zikir3">"SubhanAllah walhamdulillah wala ilaha illallah wallahu akbar."</h4>
+        <button onclick="playZikir('subhanallah', 'zikir3')">🔊</button>
+      </div>
+      <div class="swiper-slide">
+        <h4 id="zikir4">Laa ilaaha illallah 
+        Tiada Tuhan yang disembah melainkan Allah</h4>
+        <button onclick="playZikir('laa-ilaaha', 'zikir4')">🔊</button>
+      </div>
+      <div class="swiper-slide">
+        <h4 id="zikir5">Allahu Akbar Allah Maha Besar.</h4>
+        <button onclick="playZikir('allahuakbar', 'zikir5')">🔊</button>
+      </div>
+    </div>
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+  </div>
+</section>
+
+
+  <footer>
+    &copy; 2025 DeenMate. Mesra Pengguna OKU
+  </footer>
+
+  <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+  <script>
+    function scrollToZikir() {
+      document.getElementById("zikir-section").scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.querySelector('.language-select').addEventListener('change', function () {
+      const lang = this.value;
+      document.querySelectorAll('.translate').forEach(el => {
+        el.textContent = el.dataset[lang];
+      });
+    });
+
+    function speakText(text) {
+      const msg = new SpeechSynthesisUtterance(text);
+      msg.lang = 'ms-MY';
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(msg);
+    }
+
+    function startVoiceCommand() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert("Pelayar anda tidak menyokong arahan suara.");
+        return;
+      }
+
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'ms-MY';
+      recognition.start();
+
+      recognition.onresult = function(event) {
+        const command = event.results[0][0].transcript.toLowerCase();
+        if (command.includes("azan")) {
+          speakText("Membuka halaman Azan");
+          window.location.href = "azan.html";
+        } else if (command.includes("kiblat")) {
+          speakText("Membuka halaman Kiblat");
+          window.location.href = "kiblat.html";
+        } else if (command.includes("halal")) {
+          speakText("Membuka Halal Scanner");
+          window.location.href = "halal.html";
+        } else if (command.includes("zikir")) {
+          speakText("Pergi ke bahagian Zikir");
+          scrollToZikir();
+        } else {
+          speakText("Arahan tidak dikenali. Sila cuba lagi.");
+        }
+      };
+
+      recognition.onerror = function() {
+        speakText("Maaf, berlaku ralat semasa mengenal pasti suara.");
+      };
+    }
+
+    const zikirSwiper = new Swiper('.zikir-swiper', {
+      loop: true,
+      navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev'
+      }
+    });
+    function playZikir(audioName, elementId) {
+  const audio = new Audio(`audio/${audioName}.mp3`);
+  audio.play().catch(() => {
+    // fallback jika audio gagal — guna TTS
+    const text = document.getElementById(elementId).innerText;
+    speakText(text);
+  });
+}
+
+  </script>
+
+</body>
+</html>

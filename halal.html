@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Halal Scanner | DeenMate</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e8e2d8;
+      color: #333;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background-color: #e8e2d8;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .logo { display: flex; align-items: center; }
+    .logo img { height: 40px; margin-right: 10px; }
+    .logo h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 28px;
+      color: #6a4913;
+    }
+    .language-select {
+      font-size: 16px;
+      padding: 5px;
+    }
+    .oku-buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .oku-buttons button {
+      padding: 8px 12px;
+      background: #007B8A;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      background-color: #fff;
+      padding: 15px;
+      border-top: 2px solid #eee;
+      border-bottom: 2px solid #eee;
+    }
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    nav a:hover, nav a.active { color: #00aaaa; }
+    .hero {
+      background: url('images/halal.jpg') no-repeat center center;
+      background-size: cover;
+      height: 50vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero h2 {
+      background-color: #e8e2d8;
+      color: #455b2b;
+      font-size: 45px;
+      text-align: center;
+      padding: 10px 20px;
+    }
+    section {
+      padding: 40px 20px;
+      text-align: center;
+    }
+    input[type="text"] {
+      padding: 10px;
+      width: 60%;
+      max-width: 400px;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 16px;
+      margin-top: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      background-color: #007B8A;
+      color: white;
+      cursor: pointer;
+    }
+    #halal-info {
+      margin-top: 30px;
+      background-color: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: left;
+    }
+    footer {
+      background-color: #222;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="images/logo.JPG" alt="Logo">
+      <h1>DeenMate</h1>
+    </div>
+    <select class="language-select">
+      <option value="ms">Bahasa Melayu</option>
+      <option value="en">English</option>
+    </select>
+    <div class="oku-buttons">
+      <button onclick="speakText(document.querySelector('.hero h2').innerText)">🔊 <span class="translate" data-ms="Bacaan Audio" data-en="Audio Reading">Bacaan Audio</span></button>
+      <button onclick="startVoiceCommand()">🎙 <span class="translate" data-ms="Arahan Suara" data-en="Voice Command">Arahan Suara</span></button>
+    </div>
+  </header>
+
+  <nav>
+    <a href="index.html" class="translate" data-ms="Utama" data-en="Home">Utama</a>
+    <a href="azan.html" class="translate" data-ms="Waktu Azan" data-en="Prayer Times">Waktu Azan</a>
+    <a href="kiblat.html" class="translate" data-ms="Arah Kiblat" data-en="Qibla Direction">Arah Kiblat</a>
+    <a href="halal.html" class="active translate" data-ms="Pengesan Halal" data-en="Halal Detector">Pengesan Halal</a>
+  </nav>
+
+  <div class="hero">
+    <h2 class="translate" data-ms="Pengimbas Halal" data-en="Halal Scanner">Pengimbas Halal</h2>
+  </div>
+
+  <section>
+    <p class="translate" data-ms="Taip nama produk anda untuk menyemak status halal." data-en="Type your product name to verify halal status.">Taip nama produk anda untuk menyemak status halal.</p>
+
+    <input type="text" id="product-input" placeholder="Contoh: Ayamas"><br><br>
+    <button onclick="checkProduct()">🔍 <span class="translate" data-ms="Semak Produk" data-en="Check Product">Semak Produk</span></button>
+
+    <div class="oku-buttons" style="justify-content: center; margin-top: 20px;">
+      <button onclick="startVoiceInput()">🎙 <span class="translate" data-ms="Sebut Nama Produk" data-en="Say Product Name">Sebut Nama Produk</span></button>
+    </div>
+
+    <div id="halal-info"></div>
+  </section>
+
+  <footer>
+    &copy; 2025 DeenMate. <span class="translate" data-ms="Mesra Pengguna OKU" data-en="Accessible for the Visually Impaired">Mesra Pengguna OKU</span>
+  </footer>
+
+  <script>
+    function speakText(text) {
+      const msg = new SpeechSynthesisUtterance(text);
+      msg.lang = 'ms-MY';
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(msg);
+    }
+
+    function startVoiceCommand() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert("Pelayar tidak menyokong arahan suara.");
+        return;
+      }
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'ms-MY';
+      recognition.start();
+
+      recognition.onresult = function(event) {
+        const command = event.results[0][0].transcript.toLowerCase();
+        if (command.includes("azan")) window.location.href = "azan.html";
+        else if (command.includes("kiblat")) window.location.href = "kiblat.html";
+        else if (command.includes("utama")) window.location.href = "index.html";
+        else speakText("Arahan tidak dikenali.");
+      };
+
+      recognition.onerror = function() {
+        speakText("Ralat semasa mengenal suara.");
+      };
+    }
+
+    function checkProduct() {
+      const rawInput = document.getElementById("product-input").value;
+      const input = rawInput.trim().toUpperCase().replace(/[^A-Z0-9 ]/g, '');
+      const infoBox = document.getElementById("halal-info");
+
+      const dataProduk = {
+        "AYAMAS": {
+          nama: "Ayamas Chicken Frankfurter",
+          sijil: "JAKIM",
+          status: "HALAL",
+          kandungan: "Daging ayam, perasa semula jadi, garam, rempah",
+          negara: "Malaysia"
+        },
+        "NESTLE": {
+          nama: "Nestle Milo Drink",
+          sijil: "JAKIM",
+          status: "HALAL",
+          kandungan: "Serbuk koko, susu, malt, gula",
+          negara: "Malaysia"
+        },
+        "ABC": {
+          nama: "ABC Mee Kari",
+          sijil: "JAKIM",
+          status: "HALAL",
+          kandungan: "Tepung gandum, rempah kari, minyak sawit",
+          negara: "Malaysia"
+        },
+        "DESA": {
+          nama: "Desa Mineral Water",
+          sijil: "JAKIM",
+          status: "HALAL",
+          kandungan: "Air mineral semula jadi",
+          negara: "Malaysia"
+        }
+      };
+
+      let produk = null;
+      for (const key in dataProduk) {
+        if (input.includes(key)) {
+          produk = dataProduk[key];
+          break;
+        }
+      }
+
+      if (produk) {
+        const infoText = `
+          Nama Produk: ${produk.nama}.
+          Disahkan oleh: ${produk.sijil}.
+          Status Halal: ${produk.status}.
+          Kandungan: ${produk.kandungan}.
+          Negara Asal: ${produk.negara}.
+        `;
+        infoBox.innerHTML = `
+          <h3>Maklumat Produk</h3>
+          <p><strong>Nama Produk:</strong> ${produk.nama}</p>
+          <p><strong>Disahkan Oleh:</strong> ${produk.sijil}</p>
+          <p><strong>Status Halal:</strong> ${produk.status}</p>
+          <p><strong>Kandungan:</strong> ${produk.kandungan}</p>
+          <p><strong>Negara Asal:</strong> ${produk.negara}</p>
+        `;
+        speakText(infoText);
+      } else {
+        infoBox.innerHTML = `<p><strong>Produk tidak dijumpai dalam pangkalan data halal.</strong><br><small>Nama dimasukkan: ${input}</small></p>`;
+        speakText("Produk tidak dijumpai dalam pangkalan data halal.");
+      }
+    }
+
+    function startVoiceInput() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert("Pelayar tidak menyokong input suara.");
+        return;
+      }
+
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'ms-MY';
+      recognition.start();
+
+      recognition.onresult = function (event) {
+        const result = event.results[0][0].transcript;
+        document.getElementById("product-input").value = result;
+        speakText("Anda menyebut " + result + ". Menyemak produk.");
+        checkProduct();
+      };
+
+      recognition.onerror = function () {
+        speakText("Ralat semasa mengenal suara.");
+      };
+    }
+
+    document.querySelector('.language-select').addEventListener('change', function () {
+      const lang = this.value;
+      document.querySelectorAll('.translate').forEach(el => {
+        if (el.dataset[lang]) el.textContent = el.dataset[lang];
+      });
+    });
+  </script>
+</body>
+</html>
